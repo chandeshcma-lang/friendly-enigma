@@ -1,0 +1,94 @@
+:root {
+  --bg: #f4f1ea;
+  --card: #fffdf9;
+  --ink: #1f2421;
+  --muted: #6b716c;
+  --line: #ddd7ca;
+  --accent: #1d5c4b;
+  --accent-ink: #ffffff;
+  --error: #a3312a;
+  --ok: #1d5c4b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151816;
+    --card: #1e2320;
+    --ink: #ecebe6;
+    --muted: #9aa19b;
+    --line: #333a35;
+    --accent: #6fc3a8;
+    --accent-ink: #10201b;
+    --error: #f0938b;
+    --ok: #6fc3a8;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+h1 { margin: 0 0 4px; font-size: 1.4rem; letter-spacing: -0.01em; }
+label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+small { font-weight: 400; color: var(--muted); }
+input, textarea {
+  font-weight: 400;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  width: 100%;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+input:disabled { color: var(--muted); background: color-mix(in srgb, var(--line) 35%, transparent); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; }
+a { color: var(--accent); }
+.msg { margin: 0; font-size: 0.9rem; }
+.msg.error { color: var(--error); }
+.msg.ok { color: var(--ok); }
+.switch, .meta { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.meta { margin-top: 14px; text-align: center; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.topbar strong { color: var(--ink); overflow-wrap: anywhere; }
